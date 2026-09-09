@@ -1,0 +1,17 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build Runner: build",
+      "type": "shell",
+      "command": "fvm flutter pub run build_runner build --delete-conflicting-outputs",
+      "problemMatcher": []
+    },
+    {
+      "label": "Build Runner: watch",
+      "type": "shell",
+      "command": "fvm flutter pub run build_runner watch --delete-conflicting-outputs",
+      "problemMatcher": []
+    }
+  ]
+}

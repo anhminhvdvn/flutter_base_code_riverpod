@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "com.example.flutter_base_code_riverpod"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = Math.max(flutter.compileSdkVersion ?: 36, 37)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

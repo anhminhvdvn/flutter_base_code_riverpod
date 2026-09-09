@@ -1,0 +1,11 @@
+{
+  "@@locale": "en",
+  "errorTimeout": "Connection timed out. Please try again.",
+  "errorConnectionError": "Unable to connect to the server. Please check your network.",
+  "errorHostNotFound": "Server not found. Please check the address.",
+  "errorBadResponse": "Server error occurred.",
+  "errorUnknown": "An unknown error occurred.",
+  "login": "Login",
+  "vietnamese": "Vietnamese",
+  "english": "English"
+}

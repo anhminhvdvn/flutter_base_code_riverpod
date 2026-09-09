@@ -1,0 +1,11 @@
+{
+  "@@locale": "vi",
+  "errorTimeout": "Kết nối quá thời gian chờ, vui lòng thử lại.",
+  "errorConnectionError": "Không thể kết nối tới máy chủ. Vui lòng kiểm tra mạng.",
+  "errorHostNotFound": "Không tìm thấy máy chủ, vui lòng kiểm tra lại địa chỉ.",
+  "errorBadResponse": "Đã có lỗi từ máy chủ.",
+  "errorUnknown": "Đã có lỗi không xác định xảy ra.",
+  "login": "Đăng nhập",
+  "vietnamese": "Tiếng Việt",
+  "english": "Tiếng Anh"
+}

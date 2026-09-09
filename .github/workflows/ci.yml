@@ -1,0 +1,54 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  analyze_and_test:
+    name: Analyze & Test
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Kéo mã nguồn về máy ảo CI
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. Cài đặt Java (cần thiết cho các công cụ Android nếu sau này build APK)
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: "zulu"
+          java-version: "17"
+
+      # 3. Cài đặt đúng phiên bản Flutter đã định nghĩa trong .fvmrc (3.44.6)
+      - name: Set up Flutter via FVM
+        uses: subosito/flutter-action@v2
+        with:
+          channel: "stable"
+          flutter-version: "3.44.6"
+          cache: true
+
+      # 4. Tải các dependencies
+      - name: Install dependencies
+        run: flutter pub get
+
+      # 5. Sinh code l10n và build_runner
+      - name: Generate localization & build_runner files
+        run: |
+          flutter gen-l10n
+          dart run build_runner build --delete-conflicting-outputs
+
+      # 6. Kiểm tra format code (không được thừa dấu cách, thụt lề sai)
+      - name: Check formatting
+        run: dart format --output=none --set-exit-if-changed lib test
+
+      # 7. Quét lỗi tĩnh theo rules trong analysis_options.yaml
+      - name: Analyze project
+        run: flutter analyze
+
+      # 8. Chạy toàn bộ Unit Tests
+      - name: Run unit tests
+        run: flutter test
