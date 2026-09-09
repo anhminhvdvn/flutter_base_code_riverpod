@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
+import 'app_typography.dart';
 import 'custom_colors_extension.dart';
 
 abstract final class AppTheme {
@@ -23,6 +24,7 @@ abstract final class AppTheme {
       brightness: Brightness.light,
       colorScheme: colorScheme,
       scaffoldBackgroundColor: AppColors.backgroundLight,
+      textTheme: AppTypography.textTheme,
       // Quy chuẩn toàn bộ AppBar trong app
       appBarTheme: const AppBarTheme(
         backgroundColor: AppColors.surfaceLight,
@@ -71,6 +73,7 @@ abstract final class AppTheme {
       brightness: Brightness.dark,
       colorScheme: colorScheme,
       scaffoldBackgroundColor: AppColors.backgroundDark,
+      textTheme: AppTypography.textTheme,
       appBarTheme: const AppBarTheme(
         backgroundColor: AppColors.surfaceDark,
         foregroundColor: AppColors.textPrimaryDark,

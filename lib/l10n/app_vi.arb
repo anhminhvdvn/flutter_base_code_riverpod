@@ -7,5 +7,19 @@
   "errorUnknown": "Đã có lỗi không xác định xảy ra.",
   "login": "Đăng nhập",
   "vietnamese": "Tiếng Việt",
-  "english": "Tiếng Anh"
+  "english": "Tiếng Anh",
+  "loginTitle": "Chào mừng trở lại",
+  "loginSubtitle": "Vui lòng đăng nhập để tiếp tục",
+  "emailLabel": "Email",
+  "emailHint": "Nhập địa chỉ email",
+  "passwordLabel": "Mật khẩu",
+  "passwordHint": "Nhập mật khẩu",
+  "loginButton": "Đăng nhập",
+  "forgotPassword": "Quên mật khẩu?",
+  "dontHaveAccount": "Chưa có tài khoản?",
+  "signUp": "Đăng ký",
+  "errorEmailRequired": "Vui lòng nhập email",
+  "errorEmailInvalid": "Email không đúng định dạng",
+  "errorPasswordRequired": "Vui lòng nhập mật khẩu",
+  "errorPasswordTooShort": "Mật khẩu phải có ít nhất 6 ký tự"
 }

@@ -3,12 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../../core/localization/locale_provider.dart';
-import '../../../../core/network/dio_client.dart';
-import '../../../../core/theme/custom_colors_extension.dart';
 import '../../../../core/theme/theme_provider.dart';
-import '../../../../l10n/app_localizations.dart';
-import '../../../auth/data/datasources/auth_remote_datasource.dart';
-import '../../../auth/domain/repositories/auth_repository_impl.dart';
+import '../../../../core/utils/theme_extension.dart';
 
 @RoutePage()
 class HomePage extends HookConsumerWidget {
@@ -16,38 +12,33 @@ class HomePage extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    final l10n = AppLocalizations.of(context)!;
-    final customColors = Theme.of(context).extension<AppCustomColors>()!;
-
     return Scaffold(
       appBar: AppBar(title: const Text('Home')),
       body: Center(
         child: Column(
           children: [
             Container(
-              color: colors.secondary, // Tự ra màu trắng (light) hoặc xám đen (dark)
+              color: context.colorScheme.secondary, // Tự ra màu trắng (light) hoặc xám đen (dark)
               child: Text(
                 'Xin chào',
-                style: TextStyle(
-                  color: colors.onSurface, // Tự ra màu đen (light) hoặc trắng (dark)
+                style: context.textTheme.headlineMedium?.copyWith(
+                  color: context.colorScheme.primary,
                 ),
               ),
             ),
 
             ElevatedButton(
               onPressed: () async {
-                final dio = DioClient.create();
-                final dataSource = AuthRemoteDataSource(dio);
-                final repository = AuthRepositoryImpl(dataSource);
-                try {
-                  await repository.login('test@test.com', '123456');
-                } catch (e) {
-                  debugPrint('Lỗi bắt được: $e');
-                }
+                // final dio = DioClient.create();
+                // final dataSource = AuthRemoteDataSource(dio);
+                // final repository = AuthRepositoryImpl(dataSource);
+                // try {
+                //   await repository.login('test@test.com', '123456');
+                // } catch (e) {
+                //   debugPrint('Lỗi bắt được: $e');
+                // }
               },
-              child: Text(l10n.login),
+              child: Text(context.l10n.login),
             ),
             Row(
               children: [
@@ -55,7 +46,7 @@ class HomePage extends HookConsumerWidget {
                   onPressed: () {
                     ref.read(appLocaleProvider.notifier).setVietnamese();
                   },
-                  child: Text(l10n.vietnamese),
+                  child: Text(context.l10n.vietnamese),
                 ),
 
                 // Nút bấm đổi sang tiếng Anh
@@ -63,7 +54,7 @@ class HomePage extends HookConsumerWidget {
                   onPressed: () {
                     ref.read(appLocaleProvider.notifier).setEnglish();
                   },
-                  child: Text(l10n.english),
+                  child: Text(context.l10n.english),
                 ),
               ],
             ),
@@ -82,14 +73,14 @@ class HomePage extends HookConsumerWidget {
             ElevatedButton(
               style: ElevatedButton.styleFrom(
                 // Lấy màu error từ theme, tự đổi sắc thái theo light/dark mode
-                backgroundColor: Theme.of(context).colorScheme.error,
-                foregroundColor: Theme.of(context).colorScheme.onError,
+                backgroundColor: context.colorScheme.error,
+                foregroundColor: context.colorScheme.onError,
               ),
               onPressed: () {},
               child: const Text('Xóa tài khoản'),
             ),
             ElevatedButton(
-              style: ElevatedButton.styleFrom(backgroundColor: customColors.vipGold),
+              style: ElevatedButton.styleFrom(backgroundColor: context.customColors.vipGold),
               onPressed: () {},
               child: const Text('Nâng cấp VIP'),
             ),

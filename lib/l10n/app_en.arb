@@ -7,5 +7,19 @@
   "errorUnknown": "An unknown error occurred.",
   "login": "Login",
   "vietnamese": "Vietnamese",
-  "english": "English"
+  "english": "English",
+  "loginTitle": "Welcome Back",
+  "loginSubtitle": "Please sign in to continue",
+  "emailLabel": "Email",
+  "emailHint": "Enter your email",
+  "passwordLabel": "Password",
+  "passwordHint": "Enter your password",
+  "loginButton": "Sign In",
+  "forgotPassword": "Forgot Password?",
+  "dontHaveAccount": "Don't have an account?",
+  "signUp": "Sign Up",
+  "errorEmailRequired": "Email cannot be empty",
+  "errorEmailInvalid": "Please enter a valid email address",
+  "errorPasswordRequired": "Password cannot be empty",
+  "errorPasswordTooShort": "Password must be at least 6 characters"
 }
