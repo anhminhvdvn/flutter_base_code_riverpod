@@ -7,7 +7,7 @@ abstract final class ApiEndpoints {
   // Products & Carts (DummyJSON)
   static const String products = '/products';
   static String productDetail(int id) => '/products/$id';
-  static String productsByCategory(String category) => '/products/category/$category';
+  static String productsLimit(int limit) => '/products?limit=$limit';
 
   static const String carts = '/carts';
   static const String users = '/users';

@@ -158,4 +158,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get logoutConfirm => 'Are you sure you want to log out?';
+
+  @override
+  String get featuredProducts => 'Featured Products';
+
+  @override
+  String get viewAll => 'View all';
+
+  @override
+  String get productAddedToCart => 'Added to cart';
 }

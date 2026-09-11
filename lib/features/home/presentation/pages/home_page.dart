@@ -5,8 +5,9 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import '../../../../core/constants/app_radius.dart';
 import '../../../../core/constants/app_spacing.dart';
 import '../../../../core/utils/theme_extension.dart';
-import '../../../../l10n/app_localizations.dart';
 import '../../../auth/presentation/providers/auth_providers.dart';
+import '../../../product/presentation/providers/product_providers.dart';
+import '../../../product/presentation/widgets/product_card.dart';
 
 @RoutePage()
 class HomePage extends HookConsumerWidget {
@@ -14,8 +15,8 @@ class HomePage extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context)!;
     final currentUserAsync = ref.watch(currentUserProvider);
+    final productsAsync = ref.watch(productListProvider);
 
     final categories = [
       {'name': 'Laptop', 'icon': Icons.laptop_mac_rounded, 'color': Colors.blue},
@@ -27,12 +28,12 @@ class HomePage extends HookConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.tabHome),
+        title: Text(context.l10n.tabHome),
         elevation: 0,
         actions: [
           IconButton(
             icon: const Icon(Icons.notifications_outlined),
-            tooltip: l10n.tabNotifications,
+            tooltip: context.l10n.tabNotifications,
             onPressed: () {
               // Chuyển sang tab Thông báo (tab index 3)
               AutoTabsRouter.of(context).setActiveIndex(3);
@@ -222,7 +223,10 @@ class HomePage extends HookConsumerWidget {
                               size: 30,
                             ),
                             AppSpacing.verticalSm,
-                            Text(l10n.tabCart, style: const TextStyle(fontWeight: FontWeight.bold)),
+                            Text(
+                              context.l10n.tabCart,
+                              style: const TextStyle(fontWeight: FontWeight.bold),
+                            ),
                             Text('Xem giỏ hàng', style: context.textTheme.bodySmall),
                           ],
                         ),
@@ -253,7 +257,7 @@ class HomePage extends HookConsumerWidget {
                             ),
                             AppSpacing.verticalSm,
                             Text(
-                              l10n.tabSettings,
+                              context.l10n.tabSettings,
                               style: const TextStyle(fontWeight: FontWeight.bold),
                             ),
                             Text('Đổi theme & hồ sơ', style: context.textTheme.bodySmall),
@@ -265,6 +269,82 @@ class HomePage extends HookConsumerWidget {
                 ),
               ],
             ),
+
+            AppSpacing.verticalLg,
+
+            // 5. Danh sách Sản phẩm nổi bật từ API
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  context.l10n.featuredProducts,
+                  style: context.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+                ),
+                TextButton.icon(
+                  onPressed: () => ref.refresh(productListProvider),
+                  icon: const Icon(Icons.refresh, size: 16),
+                  label: Text(context.l10n.viewAll),
+                ),
+              ],
+            ),
+            AppSpacing.verticalSm,
+            // Hiển thị trạng thái Loading, Error, Data tự động bằng AsyncValue
+            productsAsync.when(
+              loading: () => const Center(
+                child: Padding(
+                  padding: EdgeInsets.all(AppSpacing.xl),
+                  child: CircularProgressIndicator(),
+                ),
+              ),
+              error: (err, _) => Card(
+                color: context.colorScheme.errorContainer,
+                child: Padding(
+                  padding: const EdgeInsets.all(AppSpacing.md),
+                  child: Row(
+                    children: [
+                      Icon(Icons.error_outline, color: context.colorScheme.error),
+                      AppSpacing.horizontalMd,
+                      Expanded(
+                        child: Text(
+                          err.toString(),
+                          style: TextStyle(color: context.colorScheme.onErrorContainer),
+                        ),
+                      ),
+                      IconButton(
+                        icon: const Icon(Icons.refresh),
+                        tooltip: 'Thử lại',
+                        onPressed: () => ref.refresh(productListProvider),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              data: (products) => GridView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  childAspectRatio: 0.68,
+                  crossAxisSpacing: AppSpacing.sm,
+                  mainAxisSpacing: AppSpacing.sm,
+                ),
+                itemCount: products.length,
+                itemBuilder: (context, index) {
+                  final product = products[index];
+                  return ProductCard(
+                    product: product,
+                    onAddToCart: () {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text('${context.l10n.productAddedToCart}: ${product.title}'),
+                        ),
+                      );
+                    },
+                  );
+                },
+              ),
+            ),
+            AppSpacing.verticalLg,
           ],
         ),
       ),

@@ -158,4 +158,13 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get logoutConfirm => 'Bạn có chắc chắn muốn đăng xuất không?';
+
+  @override
+  String get featuredProducts => 'Sản phẩm nổi bật';
+
+  @override
+  String get viewAll => 'Xem tất cả';
+
+  @override
+  String get productAddedToCart => 'Đã thêm vào giỏ hàng';
 }

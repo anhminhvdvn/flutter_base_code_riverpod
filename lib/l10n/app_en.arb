@@ -48,5 +48,8 @@
   "themeSettings": "Theme",
   "languageSettings": "Language",
   "logout": "Log out",
-  "logoutConfirm": "Are you sure you want to log out?"
+  "logoutConfirm": "Are you sure you want to log out?",
+  "featuredProducts": "Featured Products",
+  "viewAll": "View all",
+  "productAddedToCart": "Added to cart"
 }

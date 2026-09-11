@@ -48,5 +48,8 @@
   "themeSettings": "Giao diện",
   "languageSettings": "Ngôn ngữ",
   "logout": "Đăng xuất",
-  "logoutConfirm": "Bạn có chắc chắn muốn đăng xuất không?"
+  "logoutConfirm": "Bạn có chắc chắn muốn đăng xuất không?",
+  "featuredProducts": "Sản phẩm nổi bật",
+  "viewAll": "Xem tất cả",
+  "productAddedToCart": "Đã thêm vào giỏ hàng"
 }
