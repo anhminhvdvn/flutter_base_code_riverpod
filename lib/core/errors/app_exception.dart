@@ -1,4 +1,12 @@
-enum ErrorType { timeout, connectionError, hostNotFound, badResponse, unknown }
+enum ErrorType {
+  timeout,
+  connectionError,
+  hostNotFound,
+  unauthorized,
+  serverError,
+  badResponse,
+  unknown,
+}
 
 class AppException implements Exception {
   final ErrorType type;

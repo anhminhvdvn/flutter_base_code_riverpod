@@ -13,7 +13,7 @@ part of 'login_controller.dart';
 final loginControllerProvider = LoginControllerProvider._();
 
 final class LoginControllerProvider
-    extends $AsyncNotifierProvider<LoginController, UserEntity?> {
+    extends $AsyncNotifierProvider<LoginController, void> {
   LoginControllerProvider._()
     : super(
         from: null,
@@ -33,19 +33,19 @@ final class LoginControllerProvider
   LoginController create() => LoginController();
 }
 
-String _$loginControllerHash() => r'8bb2807db17e58ab5eed7855b29dabd5864f8fee';
+String _$loginControllerHash() => r'6eae86b56dff23c61212f35bc077851915791785';
 
-abstract class _$LoginController extends $AsyncNotifier<UserEntity?> {
-  FutureOr<UserEntity?> build();
+abstract class _$LoginController extends $AsyncNotifier<void> {
+  FutureOr<void> build();
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
-    final ref = this.ref as $Ref<AsyncValue<UserEntity?>, UserEntity?>;
+    final ref = this.ref as $Ref<AsyncValue<void>, void>;
     final element =
         ref.element
             as $ClassProviderElement<
-              AnyNotifier<AsyncValue<UserEntity?>, UserEntity?>,
-              AsyncValue<UserEntity?>,
+              AnyNotifier<AsyncValue<void>, void>,
+              AsyncValue<void>,
               Object?,
               Object?
             >;

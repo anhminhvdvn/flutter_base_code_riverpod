@@ -2,9 +2,10 @@ import 'package:dio/dio.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../config/app_config.dart';
+import '../storage/token_storage.dart';
 import 'error_interceptor.dart';
 import 'interceptors/auth_interceptor.dart';
-import 'token_storage.dart';
+import 'interceptors/pretty_log_interceptor.dart';
 
 part 'dio_client.g.dart';
 
@@ -24,9 +25,9 @@ class DioClient {
     // 2. Chuyển đổi mã lỗi server thành AppException
     dio.interceptors.add(ErrorInterceptor());
 
-    // 3. Log chi tiết trong quá trình dev
+    // 3. Log chi tiết trong quá trình dev với định dạng đẹp & màu sắc
     if (AppConfig.enableLogging) {
-      dio.interceptors.add(LogInterceptor(requestBody: true, responseBody: true));
+      dio.interceptors.add(PrettyLogInterceptor());
     }
 
     return dio;

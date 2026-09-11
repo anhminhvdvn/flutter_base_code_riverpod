@@ -9,23 +9,6 @@ class AppLocalizationsVi extends AppLocalizations {
   AppLocalizationsVi([String locale = 'vi']) : super(locale);
 
   @override
-  String get errorTimeout => 'Kết nối quá thời gian chờ, vui lòng thử lại.';
-
-  @override
-  String get errorConnectionError =>
-      'Không thể kết nối tới máy chủ. Vui lòng kiểm tra mạng.';
-
-  @override
-  String get errorHostNotFound =>
-      'Không tìm thấy máy chủ, vui lòng kiểm tra lại địa chỉ.';
-
-  @override
-  String get errorBadResponse => 'Đã có lỗi từ máy chủ.';
-
-  @override
-  String get errorUnknown => 'Đã có lỗi không xác định xảy ra.';
-
-  @override
   String get login => 'Đăng nhập';
 
   @override
@@ -65,6 +48,19 @@ class AppLocalizationsVi extends AppLocalizations {
   String get signUp => 'Đăng ký';
 
   @override
+  String get usernameOrEmailLabel => 'Email hoặc Tên đăng nhập';
+
+  @override
+  String get usernameOrEmailHint => 'Nhập email hoặc tên đăng nhập';
+
+  @override
+  String get errorUsernameOrEmailRequired =>
+      'Vui lòng nhập email hoặc tên đăng nhập';
+
+  @override
+  String get errorUsernameTooShort => 'Tên đăng nhập phải có ít nhất 3 ký tự';
+
+  @override
   String get errorEmailRequired => 'Vui lòng nhập email';
 
   @override
@@ -75,4 +71,91 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get errorPasswordTooShort => 'Mật khẩu phải có ít nhất 6 ký tự';
+
+  @override
+  String get errorHostNotFound =>
+      'Không thể kết nối đến máy chủ. Vui lòng kiểm tra lại mạng hoặc địa chỉ API.';
+
+  @override
+  String get errorTimeout => 'Hết thời gian chờ kết nối. Vui lòng thử lại.';
+
+  @override
+  String get errorConnectionError =>
+      'Không thể kết nối tới máy chủ. Vui lòng kiểm tra mạng.';
+
+  @override
+  String get errorUnauthorized => 'Email hoặc mật khẩu không chính xác.';
+
+  @override
+  String get errorInternalServer => 'Hệ thống gặp sự cố. Vui lòng thử lại sau.';
+
+  @override
+  String get errorNoInternet =>
+      'Không có kết nối mạng. Vui lòng bật Wi-Fi hoặc dữ liệu di động.';
+
+  @override
+  String get errorBadResponse => 'Đã có lỗi từ máy chủ.';
+
+  @override
+  String get errorGeneric => 'Đã có lỗi xảy ra. Vui lòng thử lại.';
+
+  @override
+  String get errorUnknown => 'Đã có lỗi không xác định xảy ra.';
+
+  @override
+  String get tabHome => 'Trang chủ';
+
+  @override
+  String get tabCart => 'Giỏ hàng';
+
+  @override
+  String get tabAbout => 'Giới thiệu';
+
+  @override
+  String get tabNotifications => 'Thông báo';
+
+  @override
+  String get tabSettings => 'Cài đặt';
+
+  @override
+  String get cartTitle => 'Giỏ hàng của bạn';
+
+  @override
+  String get checkout => 'Thanh toán';
+
+  @override
+  String get total => 'Tổng cộng';
+
+  @override
+  String get emptyCart => 'Giỏ hàng đang trống';
+
+  @override
+  String get aboutTitle => 'Giới thiệu ứng dụng';
+
+  @override
+  String get appVersion => 'Phiên bản';
+
+  @override
+  String get techStack => 'Công nghệ sử dụng';
+
+  @override
+  String get notificationsTitle => 'Thông báo';
+
+  @override
+  String get markAllAsRead => 'Đánh dấu tất cả đã đọc';
+
+  @override
+  String get settingsTitle => 'Cài đặt & Hồ sơ';
+
+  @override
+  String get themeSettings => 'Giao diện';
+
+  @override
+  String get languageSettings => 'Ngôn ngữ';
+
+  @override
+  String get logout => 'Đăng xuất';
+
+  @override
+  String get logoutConfirm => 'Bạn có chắc chắn muốn đăng xuất không?';
 }

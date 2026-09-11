@@ -1,17 +1,40 @@
-# flutter_base_code_riverpod
+# Flutter Base Code Riverpod
 
-A new Flutter project.
+Template dự án Flutter tiêu chuẩn production áp dụng:
 
-## Getting Started
+- **Clean Architecture** (Domain - Data - Presentation)
+- **State Management**: Riverpod 3 (với `riverpod_generator`)
+- **Navigation**: AutoRoute 9 (Declarative Routing, Nested Tabs, Route Guards)
+- **Networking**: Dio Client + PrettyLogInterceptor + TokenStorage (Secure Storage)
+- **Serialization**: Freezed 4 + JsonSerializable
+- **Localization**: l10n với Flutter Intl (.arb)
+- **Theming**: Light & Dark Theme động (Material 3)
 
-This project is a starting point for a Flutter application.
+---
 
-A few resources to get you started if this is your first Flutter project:
+## 📖 Hướng dẫn Phát triển Toàn diện
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+Tất cả các quy định về giao diện, l10n, API, Env và quy trình Onboarding từng bước dành cho thành viên mới đều được mô tả chi tiết tại:
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+👉 **[Xem tài liệu DEVELOPMENT_GUIDELINES.md](./DEVELOPMENT_GUIDELINES.md)**
+
+---
+
+## 🚀 Các lệnh cơ bản
+
+```bash
+# Cài đặt thư viện
+flutter pub get
+
+# Sinh mã l10n đa ngôn ngữ
+flutter gen-l10n
+
+# Sinh mã tự động (Freezed, Riverpod, AutoRoute)
+dart run build_runner build
+
+# Kiểm tra lint & phân tích tĩnh
+dart analyze
+
+# Chạy kiểm thử
+flutter test
+```

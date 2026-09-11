@@ -1,26 +1,51 @@
 import 'package:dio/dio.dart';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../../../../core/network/dio_client.dart';
+import '../models/user_model.dart';
 
-part 'auth_remote_data_source.g.dart';
-
-@riverpod
-AuthRemoteDataSource authRemoteDataSource(Ref ref) {
-  return AuthRemoteDataSource(ref.watch(dioProvider));
+abstract interface class AuthRemoteDataSource {
+  Future<UserModel> login({
+    required String username,
+    required String password,
+    int expiresInMins = 30,
+  });
+  Future<UserModel> getCurrentUser();
+  Future<Map<String, dynamic>> refreshToken({required String refreshToken, int expiresInMins = 30});
 }
 
-class AuthRemoteDataSource {
-  const AuthRemoteDataSource(this._dio);
-
+class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   final Dio _dio;
 
-  Future<Map<String, dynamic>> login({required String email, required String password}) async {
-    final response = await _dio.post<Map<String, dynamic>>(
-      '/auth/login',
-      data: {'email': email, 'password': password},
-    );
+  AuthRemoteDataSourceImpl(this._dio);
 
-    return response.data ?? <String, dynamic>{};
+  @override
+  Future<UserModel> login({
+    required String username,
+    required String password,
+    int expiresInMins = 30,
+  }) async {
+    final response = await _dio.post(
+      '/auth/login',
+      data: {'username': username, 'password': password, 'expiresInMins': expiresInMins},
+      options: Options(extra: {'requiresAuth': false}),
+    );
+    return UserModel.fromJson(response.data as Map<String, dynamic>);
+  }
+
+  @override
+  Future<UserModel> getCurrentUser() async {
+    final response = await _dio.get('/auth/me');
+    return UserModel.fromJson(response.data as Map<String, dynamic>);
+  }
+
+  @override
+  Future<Map<String, dynamic>> refreshToken({
+    required String refreshToken,
+    int expiresInMins = 30,
+  }) async {
+    final response = await _dio.post(
+      '/auth/refresh',
+      data: {'refreshToken': refreshToken, 'expiresInMins': expiresInMins},
+    );
+    return response.data as Map<String, dynamic>;
   }
 }

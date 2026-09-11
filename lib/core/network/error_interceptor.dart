@@ -19,19 +19,40 @@ class ErrorInterceptor extends Interceptor {
       case DioExceptionType.connectionError:
         final rawError = err.error?.toString() ?? '';
         if (rawError.contains('Failed host lookup')) {
-          return AppException(ErrorType.hostNotFound, rawMessage: rawError);
+          return const AppException(ErrorType.hostNotFound);
         }
-        return AppException(ErrorType.connectionError, rawMessage: rawError);
+        return const AppException(ErrorType.connectionError);
 
       case DioExceptionType.badResponse:
+        final statusCode = err.response?.statusCode;
+        final serverMessage = err.response?.data is Map
+            ? err.response?.data['message']?.toString()
+            : null;
+
+        if (statusCode == 401 || (statusCode == 400 && serverMessage == 'Invalid credentials')) {
+          return AppException(
+            ErrorType.unauthorized,
+            statusCode: statusCode,
+            rawMessage: serverMessage,
+          );
+        }
+
+        if (statusCode != null && statusCode >= 500) {
+          return AppException(
+            ErrorType.serverError,
+            statusCode: statusCode,
+            rawMessage: serverMessage,
+          );
+        }
+
         return AppException(
           ErrorType.badResponse,
-          statusCode: err.response?.statusCode,
-          rawMessage: err.response?.data?['message']?.toString(),
+          statusCode: statusCode,
+          rawMessage: serverMessage,
         );
 
       default:
-        return AppException(ErrorType.unknown, rawMessage: err.message);
+        return const AppException(ErrorType.unknown);
     }
   }
 }

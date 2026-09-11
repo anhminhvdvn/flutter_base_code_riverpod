@@ -4,12 +4,14 @@ import 'package:flutter_base_code_riverpod/routes/app_router.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../../../../core/config/app_config.dart';
 import '../../../../core/constants/app_radius.dart';
 import '../../../../core/constants/app_spacing.dart';
+import '../../../../core/errors/app_exception.dart';
+import '../../../../core/errors/error_message_mapper.dart';
 import '../../../../core/utils/theme_extension.dart';
 import '../../../../core/utils/validators.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../domain/entities/user_entity.dart';
 import '../controllers/login_controller.dart';
 
 @RoutePage()
@@ -18,28 +20,37 @@ class LoginPage extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final emailController = useTextEditingController();
-    final passwordController = useTextEditingController();
+    final emailController = useTextEditingController(text: AppConfig.isDev ? 'emilys' : '');
+    final passwordController = useTextEditingController(text: AppConfig.isDev ? 'emilyspass' : '');
     final isPasswordVisible = useState(false);
     final formKey = useMemoized(() => GlobalKey<FormState>());
 
     final l10n = AppLocalizations.of(context)!;
 
     // 1. Lắng nghe Side-effects (SnackBar báo lỗi & Navigation khi thành công)
-    ref.listen<AsyncValue<UserEntity?>>(loginControllerProvider, (previous, next) {
+    ref.listen<AsyncValue<void>>(loginControllerProvider, (previous, next) {
       next.whenOrNull(
         error: (error, _) {
+          final String message;
+          if (error is AppException) {
+            if (error.type == ErrorType.badResponse &&
+                error.rawMessage != null &&
+                error.rawMessage!.isNotEmpty) {
+              message = error.rawMessage!;
+            } else {
+              message = error.type.localizedMessage(context);
+            }
+          } else {
+            message = error.toString().replaceAll('Exception: ', '');
+          }
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(error.toString().replaceAll('Exception: ', '')),
-              backgroundColor: context.colorScheme.error,
-            ),
+            SnackBar(content: Text(message), backgroundColor: context.colorScheme.error),
           );
         },
-        data: (user) {
-          if (previous is AsyncLoading && user != null) {
-            // Xoá toàn bộ stack Auth và chuyển thẳng sang Home
-            context.router.replaceAll([const HomeRoute()]);
+        data: (_) {
+          if (previous is AsyncLoading) {
+            // Xoá toàn bộ stack Auth và chuyển thẳng sang Dashboard
+            context.router.replaceAll([const DashboardRoute()]);
           }
         },
       );
@@ -78,18 +89,18 @@ class LoginPage extends HookConsumerWidget {
                   ),
                   AppSpacing.verticalXl,
 
-                  // 2. Form Email
-                  Text(l10n.emailLabel, style: context.textTheme.labelLarge),
+                  // 2. Form Email / Username
+                  Text(l10n.usernameOrEmailLabel, style: context.textTheme.labelLarge),
                   AppSpacing.verticalXs,
                   TextFormField(
                     controller: emailController,
-                    keyboardType: TextInputType.emailAddress,
+                    keyboardType: TextInputType.text,
                     enabled: !isLoading,
                     autovalidateMode: AutovalidateMode.onUserInteraction,
-                    validator: (value) => AppValidators.validateEmail(value, l10n),
+                    validator: (value) => AppValidators.validateUsernameOrEmail(value, l10n),
                     decoration: InputDecoration(
-                      hintText: l10n.emailHint,
-                      prefixIcon: const Icon(Icons.email_outlined),
+                      hintText: '${l10n.usernameOrEmailHint} (vd: emilys)',
+                      prefixIcon: const Icon(Icons.person_outline),
                       border: OutlineInputBorder(borderRadius: AppRadius.borderMd),
                     ),
                   ),

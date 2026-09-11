@@ -1,40 +1,42 @@
 import 'package:auto_route/auto_route.dart';
 
+import '../../features/about/presentation/pages/about_page.dart';
 import '../../features/auth/presentation/pages/login_page.dart';
+import '../../features/cart/presentation/pages/cart_page.dart';
+import '../../features/dashboard/presentation/pages/dashboard_page.dart';
 import '../../features/home/presentation/pages/home_page.dart';
+import '../../features/notification/presentation/pages/notification_page.dart';
+import '../../features/settings/presentation/pages/setting_page.dart';
+import '../../features/splash/presentation/pages/splash_page.dart';
+import 'guards/auth_guard.dart';
 
 part 'app_router.gr.dart';
 
 @AutoRouterConfig()
 class AppRouter extends RootStackRouter {
+  final AuthGuard authGuard;
+
+  AppRouter({required this.authGuard});
+
   @override
   List<AutoRoute> get routes => [
-    // Màn hình khởi động đầu tiên khi mở app
-    AutoRoute(page: LoginRoute.page, initial: true),
-    // Màn Home (được push tới sau khi đăng nhập thành công)
-    AutoRoute(page: HomeRoute.page),
+    // 1. Splash Screen: Màn hình khởi động đầu tiên (kiểm tra token và auto-login)
+    AutoRoute(page: SplashRoute.page, initial: true),
 
-    // Shell chứa Bottom Bar
-    // AutoRoute(
-    //   page: DashboardRoute.page,
-    //   children: [
-    //     // Tab 1: Home Flow
-    //     AutoRoute(
-    //       page: HomeTabRoute.page,
-    //       children: [
-    //         AutoRoute(page: HomeRoute.page, initial: true),
-    //         AutoRoute(page: ArticleDetailRoute.page), // Nằm trong stack của Tab Home
-    //       ],
-    //     ),
-    //     // Tab 2: Cart Flow
-    //     AutoRoute(page: CartRoute.page),
-    //     // Tab 3: About Flow
-    //     AutoRoute(page: AboutRoute.page),
-    //     // Tab 4: Notification Flow
-    //     AutoRoute(page: NotificationRoute.page),
-    //     // Tab 5: Setting Flow
-    //     AutoRoute(page: SettingRoute.page),
-    //   ],
-    // ),
+    // 2. Màn hình Đăng nhập
+    AutoRoute(page: LoginRoute.page),
+
+    // 3. Dashboard quản lý 5 tab (được bảo vệ bởi AuthGuard)
+    AutoRoute(
+      page: DashboardRoute.page,
+      guards: [authGuard],
+      children: [
+        AutoRoute(page: HomeRoute.page, initial: true),
+        AutoRoute(page: CartRoute.page),
+        AutoRoute(page: AboutRoute.page),
+        AutoRoute(page: NotificationRoute.page),
+        AutoRoute(page: SettingRoute.page),
+      ],
+    ),
   ];
 }

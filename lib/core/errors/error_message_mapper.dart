@@ -13,6 +13,10 @@ extension ErrorTypeLocalization on ErrorType {
         return l10n.errorConnectionError;
       case ErrorType.hostNotFound:
         return l10n.errorHostNotFound;
+      case ErrorType.unauthorized:
+        return l10n.errorUnauthorized;
+      case ErrorType.serverError:
+        return l10n.errorInternalServer;
       case ErrorType.badResponse:
         return l10n.errorBadResponse;
       case ErrorType.unknown:

@@ -21,6 +21,21 @@ abstract final class AppValidators {
     return null; // Không có lỗi
   }
 
+  /// Validate Tên đăng nhập hoặc Email
+  static String? validateUsernameOrEmail(String? value, AppLocalizations l10n) {
+    final trimmedValue = value?.trim() ?? '';
+
+    if (trimmedValue.isEmpty) {
+      return l10n.errorUsernameOrEmailRequired;
+    }
+
+    if (trimmedValue.length < 3) {
+      return l10n.errorUsernameTooShort;
+    }
+
+    return null;
+  }
+
   /// Validate Mật khẩu
   static String? validatePassword(String? value, AppLocalizations l10n) {
     final text = value ?? '';

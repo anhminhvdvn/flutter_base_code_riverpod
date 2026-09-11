@@ -98,36 +98,6 @@ abstract class AppLocalizations {
     Locale('vi'),
   ];
 
-  /// No description provided for @errorTimeout.
-  ///
-  /// In en, this message translates to:
-  /// **'Connection timed out. Please try again.'**
-  String get errorTimeout;
-
-  /// No description provided for @errorConnectionError.
-  ///
-  /// In en, this message translates to:
-  /// **'Unable to connect to the server. Please check your network.'**
-  String get errorConnectionError;
-
-  /// No description provided for @errorHostNotFound.
-  ///
-  /// In en, this message translates to:
-  /// **'Server not found. Please check the address.'**
-  String get errorHostNotFound;
-
-  /// No description provided for @errorBadResponse.
-  ///
-  /// In en, this message translates to:
-  /// **'Server error occurred.'**
-  String get errorBadResponse;
-
-  /// No description provided for @errorUnknown.
-  ///
-  /// In en, this message translates to:
-  /// **'An unknown error occurred.'**
-  String get errorUnknown;
-
   /// No description provided for @login.
   ///
   /// In en, this message translates to:
@@ -185,13 +155,13 @@ abstract class AppLocalizations {
   /// No description provided for @loginButton.
   ///
   /// In en, this message translates to:
-  /// **'Sign In'**
+  /// **'Log In'**
   String get loginButton;
 
   /// No description provided for @forgotPassword.
   ///
   /// In en, this message translates to:
-  /// **'Forgot Password?'**
+  /// **'Forgot password?'**
   String get forgotPassword;
 
   /// No description provided for @dontHaveAccount.
@@ -203,25 +173,49 @@ abstract class AppLocalizations {
   /// No description provided for @signUp.
   ///
   /// In en, this message translates to:
-  /// **'Sign Up'**
+  /// **'Sign up'**
   String get signUp;
+
+  /// No description provided for @usernameOrEmailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email or Username'**
+  String get usernameOrEmailLabel;
+
+  /// No description provided for @usernameOrEmailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email or username'**
+  String get usernameOrEmailHint;
+
+  /// No description provided for @errorUsernameOrEmailRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your email or username'**
+  String get errorUsernameOrEmailRequired;
+
+  /// No description provided for @errorUsernameTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Username must be at least 3 characters'**
+  String get errorUsernameTooShort;
 
   /// No description provided for @errorEmailRequired.
   ///
   /// In en, this message translates to:
-  /// **'Email cannot be empty'**
+  /// **'Please enter your email'**
   String get errorEmailRequired;
 
   /// No description provided for @errorEmailInvalid.
   ///
   /// In en, this message translates to:
-  /// **'Please enter a valid email address'**
+  /// **'Invalid email format'**
   String get errorEmailInvalid;
 
   /// No description provided for @errorPasswordRequired.
   ///
   /// In en, this message translates to:
-  /// **'Password cannot be empty'**
+  /// **'Please enter your password'**
   String get errorPasswordRequired;
 
   /// No description provided for @errorPasswordTooShort.
@@ -229,6 +223,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Password must be at least 6 characters'**
   String get errorPasswordTooShort;
+
+  /// No description provided for @errorHostNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot connect to server. Please check network or API address.'**
+  String get errorHostNotFound;
+
+  /// No description provided for @errorTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection timed out. Please try again.'**
+  String get errorTimeout;
+
+  /// No description provided for @errorConnectionError.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot connect to server. Please check your network.'**
+  String get errorConnectionError;
+
+  /// No description provided for @errorUnauthorized.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect email or password.'**
+  String get errorUnauthorized;
+
+  /// No description provided for @errorInternalServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Server error. Please try again later.'**
+  String get errorInternalServer;
+
+  /// No description provided for @errorNoInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection. Please enable Wi-Fi or cellular data.'**
+  String get errorNoInternet;
+
+  /// No description provided for @errorBadResponse.
+  ///
+  /// In en, this message translates to:
+  /// **'Server returned an error.'**
+  String get errorBadResponse;
+
+  /// No description provided for @errorGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'An error occurred. Please try again.'**
+  String get errorGeneric;
+
+  /// No description provided for @errorUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'An unknown error occurred.'**
+  String get errorUnknown;
+
+  /// No description provided for @tabHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get tabHome;
+
+  /// No description provided for @tabCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Cart'**
+  String get tabCart;
+
+  /// No description provided for @tabAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get tabAbout;
+
+  /// No description provided for @tabNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get tabNotifications;
+
+  /// No description provided for @tabSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get tabSettings;
+
+  /// No description provided for @cartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Cart'**
+  String get cartTitle;
+
+  /// No description provided for @checkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkout'**
+  String get checkout;
+
+  /// No description provided for @total.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get total;
+
+  /// No description provided for @emptyCart.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cart is empty'**
+  String get emptyCart;
+
+  /// No description provided for @aboutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About Application'**
+  String get aboutTitle;
+
+  /// No description provided for @appVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version'**
+  String get appVersion;
+
+  /// No description provided for @techStack.
+  ///
+  /// In en, this message translates to:
+  /// **'Tech Stack'**
+  String get techStack;
+
+  /// No description provided for @notificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notificationsTitle;
+
+  /// No description provided for @markAllAsRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all as read'**
+  String get markAllAsRead;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings & Profile'**
+  String get settingsTitle;
+
+  /// No description provided for @themeSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get themeSettings;
+
+  /// No description provided for @languageSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get languageSettings;
+
+  /// No description provided for @logout.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out'**
+  String get logout;
+
+  /// No description provided for @logoutConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to log out?'**
+  String get logoutConfirm;
 }
 
 class _AppLocalizationsDelegate

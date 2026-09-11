@@ -23,6 +23,11 @@ class TokenStorage {
     ]);
   }
 
+  Future<void> saveAccessToken(String token) => _storage.write(key: _accessTokenKey, value: token);
+
+  Future<void> saveRefreshToken(String token) =>
+      _storage.write(key: _refreshTokenKey, value: token);
+
   Future<String?> getAccessToken() => _storage.read(key: _accessTokenKey);
 
   Future<String?> getRefreshToken() => _storage.read(key: _refreshTokenKey);

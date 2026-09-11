@@ -22,7 +22,8 @@ void main() {
     );
 
     // Chờ router và các widget render ổn định frame đầu
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 200));
 
     expect(find.byType(MyApp), findsOneWidget);
   });
