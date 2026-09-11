@@ -16,6 +16,7 @@ You are an expert Flutter & Dart engineer working on this repository. You MUST s
    - **Data layer** (`models/`, `datasources/`, `repositories/`):
      - In **Freezed 4**, models MUST be declared as `abstract class ModelName with _$ModelName` (never omit `abstract`).
      - Raw network exceptions (`DioException`, socket errors) MUST be caught and wrapped into `AppException` using `ErrorInterceptor().mapDioError(e)`.
+     - API Endpoints MUST NOT be hardcoded strings inside DataSources -> Always define and use constants from `ApiEndpoints` (`lib/core/constants/api_endpoints.dart`).
    - **Presentation layer** (`controllers/`, `providers/`, `pages/`):
      - Use `riverpod_generator` with `@riverpod`.
      - Always use `ref.watch` inside `build()` of notifiers, never `ref.read`.

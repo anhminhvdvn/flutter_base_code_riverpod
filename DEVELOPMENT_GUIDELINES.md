@@ -163,6 +163,49 @@ Dự án sử dụng thư viện **Dio** được bọc trong `lib/core/network/
   - `getAccessToken()`, `getRefreshToken()`
   - `clearTokens()` (gọi khi đăng xuất hoặc khi token 401 hết hạn)
 
+### 4.4. Quản lý Endpoints tập trung (`ApiEndpoints`)
+
+- **Tuyệt đối không hardcode chuỗi đường dẫn API** (như `'/auth/login'`, `'/products'`) trực tiếp bên trong các hàm DataSource.
+- Mọi endpoint phải được khai báo tập trung trong file [lib/core/constants/api_endpoints.dart](file:///d:/Hoclaptrinh/HocFlutter/self_learn/flutter_base_code_riverpod/lib/core/constants/api_endpoints.dart):
+  - **Endpoint cố định**: Dùng `static const String`.
+  - **Đường dẫn có tham số động (Path Parameters)**: Dùng `static String function(...)`.
+
+```dart
+abstract final class ApiEndpoints {
+  // 1. Endpoint cố định
+  static const String login = '/auth/login';
+  static const String me = '/auth/me';
+  static const String products = '/products';
+
+  // 2. Endpoint có Path Parameter động (vd: /products/123 hoặc /products/category/smartphones)
+  static String productDetail(int id) => '/products/$id';
+  static String productsByCategory(String category) => '/products/category/$category';
+}
+```
+
+#### Cách truyền Parameters trong DataSource với Dio:
+
+1. **Dạng 1: Đường dẫn động (Path Parameter)**:
+
+   ```dart
+   final path = category != null
+       ? ApiEndpoints.productsByCategory(category)
+       : ApiEndpoints.products;
+   final response = await _dio.get(path);
+   ```
+
+2. **Dạng 2: Tham số truy vấn (Query Parameter)** (vd: `/products?limit=10&skip=20&sortBy=price`):
+   ```dart
+   final response = await _dio.get(
+     ApiEndpoints.products,
+     queryParameters: {
+       if (category != null) 'category': category,
+       'limit': limit,
+       'skip': skip,
+     },
+   );
+   ```
+
 ---
 
 ## 5. CẤU HÌNH MÔI TRƯỜNG (FLAVORS & ENVIRONMENT)

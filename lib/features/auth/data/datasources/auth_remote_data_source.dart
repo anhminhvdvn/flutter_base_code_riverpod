@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 
+import '../../../../core/constants/api_endpoints.dart';
 import '../models/user_model.dart';
 
 abstract interface class AuthRemoteDataSource {
@@ -24,7 +25,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     int expiresInMins = 30,
   }) async {
     final response = await _dio.post(
-      '/auth/login',
+      ApiEndpoints.login,
       data: {'username': username, 'password': password, 'expiresInMins': expiresInMins},
       options: Options(extra: {'requiresAuth': false}),
     );
@@ -33,7 +34,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
 
   @override
   Future<UserModel> getCurrentUser() async {
-    final response = await _dio.get('/auth/me');
+    final response = await _dio.get(ApiEndpoints.me);
     return UserModel.fromJson(response.data as Map<String, dynamic>);
   }
 
@@ -43,7 +44,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     int expiresInMins = 30,
   }) async {
     final response = await _dio.post(
-      '/auth/refresh',
+      ApiEndpoints.refresh,
       data: {'refreshToken': refreshToken, 'expiresInMins': expiresInMins},
     );
     return response.data as Map<String, dynamic>;
