@@ -480,6 +480,10 @@ flutter test
 flutter run
 ```
 
+> [!TIP]
+> **Lưu ý khi dùng FVM (Flutter Version Management)**:  
+> Nếu bạn hoặc máy phát triển cấu hình FVM, hãy thêm tiền tố `fvm` trước các lệnh `flutter` hoặc `dart` (ví dụ: `fvm flutter gen-l10n`, `fvm dart run build_runner build`, `fvm flutter test`,...).
+
 ---
 
 _Tài liệu được cập nhật tự động đồng bộ theo cấu trúc mã nguồn của dự án._

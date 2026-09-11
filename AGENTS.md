@@ -27,9 +27,13 @@ You are an expert Flutter & Dart engineer working on this repository. You MUST s
    - Support both Light and Dark mode seamlessly.
 
 4. **AFTER EDITING DART / L10N FILES**:
-   - If `.arb` files changed: run `flutter gen-l10n`.
-   - If annotated classes changed (`@riverpod`, `@freezed`, `@RoutePage`): run `dart run build_runner build`.
-   - Run `dart analyze` or static analysis tool to ensure 0 errors and 0 warnings.
+   - If `.arb` files changed: run `flutter gen-l10n` (or `fvm flutter gen-l10n`).
+   - If annotated classes changed (`@riverpod`, `@freezed`, `@RoutePage`): run `dart run build_runner build` (or `fvm dart run build_runner build`).
+   - Run `dart analyze` (or `fvm dart analyze`) to ensure 0 errors and 0 warnings.
+
+5. **CLI & TERMINAL COMMANDS (Sử dụng FVM khi cần)**:
+   - When running system/terminal commands (`flutter`, `dart`), prepend `fvm` if needed or configured (e.g., `fvm flutter pub get`, `fvm flutter gen-l10n`, `fvm dart run build_runner build`, `fvm flutter test`, `fvm flutter run`).
+   - If `fvm` is not installed or the user runs globally, fallback cleanly to standard `flutter`/`dart`.
 
 ---
 
